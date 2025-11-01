@@ -9,19 +9,20 @@ function App() {
   const [data, setData] = useState(null);
   const [districts, setDistricts] = useState([]);
 
-  useEffect(() => {
-    fetch("http://localhost:5000/api/districts")
-      .then((res) => res.json())
-      .then((list) => setDistricts(list.map((d) => d.district_name)));
+useEffect(() => {
+  fetch("https://mgnrega-dashboard-re4i.onrender.com/api/districts")
+    .then((res) => res.json())
+    .then((list) => setDistricts(list.map((d) => d.district_name)));
 
-    fetchData(district);
-  }, []);
+  fetchData(district);
+}, []);
 
-  const fetchData = async (name) => {
-    const res = await fetch(`http://localhost:5000/api/districts/${name}`);
-    const json = await res.json();
-    setData(json);
-  };
+const fetchData = async (name) => {
+  const res = await fetch(`https://mgnrega-dashboard-re4i.onrender.com/api/districts/${name}`);
+  const json = await res.json();
+  setData(json);
+};
+
 
   const handleDistrictChange = (e) => {
     setDistrict(e.target.value);
